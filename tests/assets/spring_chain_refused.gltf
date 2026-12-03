@@ -1,0 +1,129 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "bevy_spring_bones tests"
+ },
+ "extensionsUsed": [
+  "VRMC_springBone"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "body",
+   "translation": [
+    0,
+    1,
+    0
+   ],
+   "children": [
+    1,
+    4
+   ]
+  },
+  {
+   "name": "cape_0",
+   "translation": [
+    0,
+    0,
+    -0.1
+   ],
+   "children": [
+    2
+   ]
+  },
+  {
+   "name": "cape_1",
+   "translation": [
+    0,
+    -0.2,
+    0
+   ],
+   "children": [
+    3
+   ]
+  },
+  {
+   "name": "cape_2",
+   "translation": [
+    0,
+    -0.2,
+    0
+   ]
+  },
+  {
+   "name": "leg",
+   "translation": [
+    0,
+    -0.25,
+    0.05
+   ]
+  }
+ ],
+ "extensions": {
+  "VRMC_springBone": {
+   "specVersion": "1.0",
+   "colliders": [
+    {
+     "node": 4,
+     "shape": {
+      "capsule": {
+       "offset": [
+        0,
+        0,
+        0
+       ],
+       "radius": 0.08,
+       "tail": [
+        0,
+        -0.45,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "colliderGroups": [
+    {
+     "name": "leg",
+     "colliders": [
+      0
+     ]
+    }
+   ],
+   "springs": [
+    {
+     "name": "cape",
+     "joints": [
+      {
+       "node": 1,
+       "hitRadius": 0.03,
+       "stiffness": -1.0,
+       "gravityPower": 0.5,
+       "dragForce": 0.3
+      },
+      {
+       "node": 2,
+       "hitRadius": 0.03,
+       "stiffness": 0.8,
+       "gravityPower": 0.5,
+       "dragForce": 0.3
+      },
+      {
+       "node": 3
+      }
+     ],
+     "colliderGroups": [
+      0
+     ]
+    }
+   ]
+  }
+ }
+}
