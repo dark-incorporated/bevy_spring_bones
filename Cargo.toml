@@ -1,0 +1,52 @@
+[package]
+name = "bevy_spring_bones"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+description = "VRMC_springBone for Bevy: the spring bones of a glTF character (capes, skirts, scarves, hair) loaded through Bevy's glTF extension hook and simulated every frame by the reference Verlet step."
+license = "MIT OR Apache-2.0"
+authors = ["C. Thomas Brittain <cthomasbrittain@yahoo.com>"]
+repository = "https://github.com/dark-incorporated/bevy_spring_bones"
+documentation = "https://docs.rs/bevy_spring_bones"
+readme = "README.md"
+keywords = ["bevy", "gltf", "vrm", "spring-bone", "animation"]
+categories = ["game-development", "graphics"]
+# Everything a consumer needs and nothing else; `tests/` (the golden files and the fixture) never ships.
+include = ["/src/**", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-*"]
+
+[dependencies]
+# The engine, trimmed to the features the crate's code names. CI runs a plain `cargo build` (no
+# dev-dependencies) first, so a hole in this list cannot hide behind the tests' features.
+bevy = { version = "0.20.0", default-features = false, features = [
+    "std",                    # `Vec`, `String` and the std-only error types
+    "bevy_log",               # `warn_once!` and `error!` for a chain that cannot run
+    "bevy_asset",             # `LoadContext`, which the glTF hooks receive
+    "bevy_gltf",              # `GltfExtensionHandler`, and `gltf::json::Value` for the extension's JSON
+    "bevy_world_serialization", # the scene a hooked glTF spawns from: components in it must be reflected
+] }                           # https://github.com/bevyengine/bevy — the engine
+
+[dev-dependencies]
+bevy = { version = "0.20.0", default-features = false, features = [
+    "std",
+    "bevy_log",
+    "bevy_asset",
+    "bevy_gltf",
+    "bevy_world_serialization",
+    "serialize",              # `WorldSerializationPlugin`, which spawns the hooked scene
+    "reflect_auto_register",  # every component a glTF scene spawns is registered, as under `DefaultPlugins`
+] }                           # the same features: the tests run the crate as a consumer gets it
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+unwrap_used = "warn"
+expect_used = "warn"
+
+[package.metadata.docs.rs]
+all-features = true
